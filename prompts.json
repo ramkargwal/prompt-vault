@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "exportedAt": "2026-11-12T12:57:45.783Z",
+  "exportedAt": "2026-11-21T04:10:08.114Z",
   "categories": [
     "Github",
     "AI Code",
@@ -8,6 +8,15 @@
     "Botany"
   ],
   "prompts": [
+    {
+      "id": "prompt-1795234149733",
+      "title": "ai sutudio apk publish",
+      "category": "Github",
+      "body": "Prepare this entire project to be 100% \"Ready-to-Release\" for GitHub, so that pushing the code to GitHub automatically compiles the Android APK and publishes it directly to the GitHub Releases section without any manual setup.\n\nPlease inspect the current project structure (whether it is a React/Vite/Web app using Capacitor/Cordova or a native Android Gradle project) and generate/update all required configuration and CI/CD files right now:\n\n1. **`.gitignore` File (Clean Repository):**\n   - Create or update a comprehensive `.gitignore` file to strictly exclude all unnecessary, temporary, build, and local files from being uploaded to GitHub.\n   - Must ignore: `node_modules/`, `dist/`, `build/`, `.gradle/`, `android/app/build/`, `android/build/`, `*.apk`, `*.aab`, `*.ap_`, `*.dex`, `.idea/`, `.vscode/`, `*.iml`, `local.properties`, `.DS_Store`, `Thumbs.db`, `*.log`, and `.env` files.\n   - Ensure `gradlew`, `gradlew.bat`, and `gradle/wrapper/` are NOT ignored so GitHub Actions can run Gradle smoothly.\n\n2. **GitHub Actions Workflow (`.github/workflows/build-and-release.yml`):**\n   - Create a complete GitHub Actions YAML workflow file that triggers automatically on:\n     - Every push to the `main` (or `master`) branch.\n     - Manual trigger (`workflow_dispatch`).\n   - Configure the workflow steps to:\n     - Checkout the repository code (`actions/checkout@v4`).\n     - Set up Node.js (`actions/setup-node@v4`, v20) and run `npm install` + `npm run build` + `npx cap sync android` (if this is a web/Capacitor app; skip Node steps if it is a pure Android Gradle project).\n     - Set up Java JDK 17 (`actions/setup-java@v4` with `temurin` distribution) and Gradle caching (`gradle/actions/setup-gradle@v4`).\n     - Grant execute permissions (`chmod +x ./gradlew` inside the `android` directory or root directory depending on project layout).\n     - Build the APK using `./gradlew assembleDebug` (or signed release if keystore secrets exist, defaulting cleanly to `assembleDebug` so it never fails on missing secrets).\n     - Automatically create a GitHub Release (using `softprops/action-gh-release@v2` with `permissions: contents: write`) tagged with a timestamp/run-number (e.g., `v1.0.${{ github.run_number }}`) and attach the generated `.apk` file directly to that Release.\n\n3. **Android Build & Wrapper Verification:**\n   - Ensure `android/gradle/wrapper/gradle-wrapper.properties`, `build.gradle`, and `AndroidManifest.xml` have valid, compatible SDK versions and permissions so the build passes on Ubuntu runners (`ubuntu-latest`) without errors.\n   - If Capacitor is not yet initialized in this web project, add `capacitor.config.json` / `package.json` scripts so the CI pipeline can generate and build the `android` folder seamlessly.\n\n4. **`README.md` File:**\n   - Generate a clean `README.md` explaining the app features and noting that the latest compiled `.apk` is automatically available under the **Releases** tab on the right side of the GitHub repository.\n\nOutput all the required files completely with their exact file paths so I can apply them immediately and push to GitHub.",
+      "pinned": false,
+      "createdAt": "2026-11-21T04:09:09.733Z",
+      "updatedAt": "2026-11-21T04:09:42.143Z"
+    },
     {
       "id": "prompt-1794488255713",
       "title": "Theam for webpage",
@@ -46,12 +55,12 @@
     },
     {
       "id": "prompt-1794411379125",
-      "title": "google ai studio github auto publish",
+      "title": "ai studio github web publish",
       "category": "Github",
       "body": "You are a DevOps engineer. Optimize the project for GitHub Pages deployment with the following steps:\n1. Update vite.config.js to include `base: './'` to prevent blank screen errors.\n2. Create a GitHub Actions workflow at `.github/workflows/deploy.yml` using `ubuntu-latest` and `actions/deploy-pages@v4`.\n3. In the actions/setup-node step, ensure `cache: 'npm'` is excluded to avoid crashes if package-lock.json is missing.\n4. Use the command `npm install --legacy-peer-deps` to resolve potential package conflicts.\n5. Generate a standard Vite .gitignore file to avoid uploading temporary files, node_modules, or .env files.\n6. Add README.md file covering all Features",
       "pinned": false,
       "createdAt": "2026-11-11T15:36:19.125Z",
-      "updatedAt": "2026-11-11T15:36:19.125Z"
+      "updatedAt": "2026-11-21T04:10:05.251Z"
     }
   ]
 }
