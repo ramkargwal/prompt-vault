@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "exportedAt": "2026-12-06T04:25:06.777Z",
+  "exportedAt": "2026-12-25T01:15:27.763Z",
   "categories": [
     "Github",
     "AI Code",
@@ -57,10 +57,10 @@
       "id": "prompt-1794411379125",
       "title": "Webpage  publish github ai studio",
       "category": "Github",
-      "body": "You are a DevOps engineer. Optimize the project for GitHub Pages deployment with the following steps:\n1. Update vite.config.js to include `base: './'` to prevent blank screen errors.\n2. Create a GitHub Actions workflow at `.github/workflows/deploy.yml` using `ubuntu-latest` and `actions/deploy-pages@v4`.\n3. In the actions/setup-node step, ensure `cache: 'npm'` is excluded to avoid crashes if package-lock.json is missing.\n4. Use the command `npm install --legacy-peer-deps` to resolve potential package conflicts.\n5. Generate a standard Vite .gitignore file to avoid uploading temporary files, node_modules, or .env files.\n6. Add README.md file covering all Features",
+      "body": "You are a DevOps engineer. Optimize the project for GitHub Pages deployment with the following steps:\n1. Update vite.config.js to include `base: './'` to prevent blank screen errors.\n2. Create a GitHub Actions workflow at `.github/workflows/deploy.yml` using `ubuntu-latest` and `actions/deploy-pages@v4`.\n3. In the actions/setup-node step, ensure `cache: 'npm'` is excluded to avoid crashes if package-lock.json is missing.\n4. Use the command `npm install --legacy-peer-deps` to resolve potential package conflicts.\n5. Generate a standard Vite .gitignore file to avoid uploading temporary files, node_modules, or .env files.\n6. Add README.md file covering all Features\n7. Recomend repository name and discription",
       "pinned": false,
       "createdAt": "2026-11-11T15:36:19.125Z",
-      "updatedAt": "2026-12-06T04:24:46.210Z"
+      "updatedAt": "2026-12-25T01:14:54.512Z"
     }
   ]
 }
